@@ -34,7 +34,7 @@ public class BrushPath {
         points.get(id).setLocation(x, y);
     }
 
-    public void relocateAll(int x_offset, int y_offset) {
+    public void relocateAllByOffset(int x_offset, int y_offset) {
         points.parallelStream().forEach(point -> point.offset(x_offset, y_offset));
     }
 }
