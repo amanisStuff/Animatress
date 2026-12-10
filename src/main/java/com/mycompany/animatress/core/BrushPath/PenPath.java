@@ -11,11 +11,13 @@ import java.util.LinkedList;
  *
  * @author amani
  */
-public class BrushPath {
+public class PenPath {
 
-    ArrayList<BrushPoint> points;
+    //TODO: stroke to be added
+    private int stroke = 0xffffffff;
+    ArrayList<PenPoint> points;
 
-    protected BrushPath(ArrayList<BrushPoint> points) {
+    protected PenPath(ArrayList<PenPoint> points) {
         this.points = points;
     }
 

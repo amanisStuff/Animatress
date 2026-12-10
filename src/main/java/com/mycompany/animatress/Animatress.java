@@ -3,6 +3,11 @@
  */
 package com.mycompany.animatress;
 
+import java.io.File;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+import org.apache.batik.swing.JSVGCanvas;
+
 /**
  *
  * @author amani
@@ -10,6 +15,14 @@ package com.mycompany.animatress;
 public class Animatress {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Batik SVG Viewer");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            JSVGCanvas canvas = new JSVGCanvas();
+            canvas.setURI(new File("layout.svg").toURI().toString());
+            frame.getContentPane().add(canvas);
+            frame.setSize(600, 450);
+            frame.setVisible(true);
+        });
     }
 }

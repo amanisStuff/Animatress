@@ -8,13 +8,13 @@ package com.mycompany.animatress.core.BrushPath;
  *
  * @author amani
  */
-public class BrushPoint {
+public class PenPoint {
 
     private int x;
     private int y;
     private float tangent;
 
-    protected BrushPoint(int x, int y, float tangent) {
+    protected PenPoint(int x, int y, float tangent) {
         this.x = x;
         this.y = y;
         this.tangent = tangent;

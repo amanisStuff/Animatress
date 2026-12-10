@@ -2,25 +2,26 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.animatress.core.BrushPath;
+package com.mycompany.animatress.core.shape;
 
+import com.mycompany.animatress.core.BrushPath.PenPath;
 import java.util.ArrayList;
 
 /**
  *
  * @author amani
  */
-public class shape {
+public class Shape {
 
-    ArrayList<BrushPath> brushPaths;
+    ArrayList<PenPath> brushPaths;
     boolean is_closed;
 
-    public shape() {
+    public Shape() {
         this.brushPaths = new ArrayList<>();
         this.is_closed = true;
     }
 
-    public void addBrushPath(BrushPath path) {
+    public void addBrushPath(PenPath path) {
         this.brushPaths.add(path);
     }
 
@@ -28,7 +29,7 @@ public class shape {
         brushPaths.remove(id);
     }
 
-    public void removeBrushPath(BrushPath path) {
+    public void removeBrushPath(PenPath path) {
         brushPaths.remove(path);
     }
 ;
