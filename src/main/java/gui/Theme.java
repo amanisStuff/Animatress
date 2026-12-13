@@ -4,13 +4,9 @@
  */
 package gui;
 
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.net.MalformedURLException;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.net.URL;
-import javax.imageio.ImageIO;
+import java.awt.Font;
+import java.awt.GraphicsEnvironment;
+import java.io.InputStream;
 
 /**
  *
@@ -19,68 +15,33 @@ import javax.imageio.ImageIO;
 public class Theme {
 
     private static Theme instance;
+    private final Font baseIconFont;
 
-    private Theme getInstnace() {
+    private Theme() {
+        this.baseIconFont = loadIconFont("/path/to/your-icon-font.ttf");
+    }
+
+    public static synchronized Theme getInstance() {
         if (instance == null) {
-            this.instance = new Theme();
+            instance = new Theme();
         }
         return instance;
     }
 
-    private Theme() {
-    }
-
-    public class Icons {
-
-        public class ToolIcons {
-
-            private final BufferedImage drawToolIcon;
-            private final BufferedImage editToolIcon;
-            private final BufferedImage rigToolIcon;
-            private final BufferedImage dollRigToolIcon;
-            private final BufferedImage animationToolIcon;
-            private final BufferedImage sceneToolIcon;
-            private final BufferedImage directorToolIcon;
-
-            public ToolIcons() throws URISyntaxException, MalformedURLException, IOException {
-                this.drawToolIcon = ImageIO.read(new URI("").toURL());
-                this.editToolIcon = ImageIO.read(new URI("").toURL());
-                this.rigToolIcon = ImageIO.read(new URI("").toURL());
-                this.dollRigToolIcon = ImageIO.read(new URI("").toURL());
-                this.animationToolIcon = ImageIO.read(new URI("").toURL());
-                this.sceneToolIcon = ImageIO.read(new URI("").toURL());
-                this.directorToolIcon = ImageIO.read(new URI("").toURL());
+    private Font loadIconFont(String resourcePath) {
+        try (InputStream is = Theme.class.getResourceAsStream(resourcePath)) {
+            if (is == null) {
+                throw new IllegalArgumentException("Icon font not found on classpath: " + resourcePath);
             }
-
-            public BufferedImage getDrawToolIcon() {
-                return drawToolIcon;
-            }
-
-            public BufferedImage getEditToolIcon() {
-                return editToolIcon;
-            }
-
-            public BufferedImage getRigToolIcon() {
-                return rigToolIcon;
-            }
-
-            public BufferedImage getDollRigToolIcon() {
-                return dollRigToolIcon;
-            }
-
-            public BufferedImage getAnimationToolIcon() {
-                return animationToolIcon;
-            }
-
-            public BufferedImage getSceneToolIcon() {
-                return sceneToolIcon;
-            }
-
-            public BufferedImage getDirectorToolIcon() {
-                return directorToolIcon;
-            }
-
+            Font loaded = Font.createFont(Font.TRUETYPE_FONT, is);
+            GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(loaded);
+            return loaded;
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load icon font: " + resourcePath, e);
         }
     }
 
+    Font getIconFont(float size) {
+        return baseIconFont.deriveFont(size);
+    }
 }

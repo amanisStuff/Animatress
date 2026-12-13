@@ -15,6 +15,7 @@ public class PenPath {
 
     //TODO: stroke to be added
     private int stroke = 0xffffffff;
+    private int strokeWidth = 5;
     ArrayList<PenPoint> points;
 
     protected PenPath(ArrayList<PenPoint> points) {
