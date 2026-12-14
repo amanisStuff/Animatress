@@ -4,6 +4,10 @@
  */
 package gui;
 
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.function.Consumer;
+
 /**
  *
  * @author amani
@@ -15,8 +19,53 @@ public class MainWindow extends javax.swing.JFrame {
     /**
      * Creates new form window
      */
-    public MainWindow() {
+    private static MainWindow instance;
+
+    public static MainWindow getinstance() {
+        if (instance == null) {
+            instance = new MainWindow();
+        }
+        return instance;
+    }
+    private Consumer<MouseEvent> onMouseMovedInCanvas;
+    private Consumer<MouseEvent> onMousePressed;
+    private Consumer<MouseEvent> onMouseReleased;
+
+    public void setOnMouseMovedInCanvas(Consumer<MouseEvent> onMouseMovedInCanvas) {
+        this.onMouseMovedInCanvas = onMouseMovedInCanvas;
+    }
+
+    public void setOnMousePressed(Consumer<MouseEvent> onMousePressed) {
+        this.onMousePressed = onMousePressed;
+    }
+
+    public void setOnMouseReleased(Consumer<MouseEvent> onMouseReleased) {
+        this.onMouseReleased = onMouseReleased;
+    }
+
+    private MainWindow() {
         initComponents();
+        this.canvas.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                onMousePressed.accept(e);
+            }
+
+        });
+        this.canvas.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                onMouseReleased.accept(e);
+            }
+
+        });
+        this.canvas.addMouseMotionListener(new MouseAdapter() {
+            @Override
+            public void mouseMoved(MouseEvent e) {
+                onMouseMovedInCanvas.accept(e);
+            }
+
+        });
     }
 
     /**
@@ -28,30 +77,152 @@ public class MainWindow extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton1 = new javax.swing.JButton();
-        jMenu1 = new javax.swing.JMenu();
-        jButton2 = new javax.swing.JButton();
-        jPanel1 = new javax.swing.JPanel();
-
-        jButton1.setText("jButton1");
-
-        jMenu1.setText("jMenu1");
-
-        jButton2.setText("jButton2");
-        jButton2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jButton2.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        side_panel = new javax.swing.JPanel();
+        object_ibrary = new javax.swing.JTabbedPane();
+        shape_library = new javax.swing.JInternalFrame();
+        asset_library = new javax.swing.JInternalFrame();
+        tool_options = new javax.swing.JPanel();
+        tool_name_label = new javax.swing.JLabel();
+        seperator = new javax.swing.JSeparator();
+        controls_container = new javax.swing.JScrollPane();
+        tool_bar = new javax.swing.JPanel();
+        canvasContainer = new javax.swing.JPanel();
+        layerdisplay = new javax.swing.JPanel();
+        canvas = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        side_panel.setPreferredSize(new java.awt.Dimension(250, 600));
+
+        shape_library.setVisible(true);
+
+        javax.swing.GroupLayout shape_libraryLayout = new javax.swing.GroupLayout(shape_library.getContentPane());
+        shape_library.getContentPane().setLayout(shape_libraryLayout);
+        shape_libraryLayout.setHorizontalGroup(
+            shape_libraryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 0, Short.MAX_VALUE)
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        shape_libraryLayout.setVerticalGroup(
+            shape_libraryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        object_ibrary.addTab("tab1", shape_library);
+
+        asset_library.setVisible(true);
+
+        javax.swing.GroupLayout asset_libraryLayout = new javax.swing.GroupLayout(asset_library.getContentPane());
+        asset_library.getContentPane().setLayout(asset_libraryLayout);
+        asset_libraryLayout.setHorizontalGroup(
+            asset_libraryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        asset_libraryLayout.setVerticalGroup(
+            asset_libraryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        object_ibrary.addTab("tab2", asset_library);
+
+        tool_name_label.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        tool_name_label.setForeground(java.awt.SystemColor.controlDkShadow);
+        tool_name_label.setText("Tool name");
+        tool_name_label.setToolTipText("");
+
+        controls_container.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+
+        javax.swing.GroupLayout tool_optionsLayout = new javax.swing.GroupLayout(tool_options);
+        tool_options.setLayout(tool_optionsLayout);
+        tool_optionsLayout.setHorizontalGroup(
+            tool_optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(tool_optionsLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(tool_name_label)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(tool_optionsLayout.createSequentialGroup()
+                .addComponent(seperator, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(controls_container)
+        );
+        tool_optionsLayout.setVerticalGroup(
+            tool_optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(tool_optionsLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(tool_name_label)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(seperator, javax.swing.GroupLayout.DEFAULT_SIZE, 5, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(controls_container, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        javax.swing.GroupLayout side_panelLayout = new javax.swing.GroupLayout(side_panel);
+        side_panel.setLayout(side_panelLayout);
+        side_panelLayout.setHorizontalGroup(
+            side_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(object_ibrary)
+            .addComponent(tool_options, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        side_panelLayout.setVerticalGroup(
+            side_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, side_panelLayout.createSequentialGroup()
+                .addComponent(tool_options, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(object_ibrary))
+        );
+
+        tool_bar.setBackground(new java.awt.Color(245, 245, 245));
+
+        javax.swing.GroupLayout tool_barLayout = new javax.swing.GroupLayout(tool_bar);
+        tool_bar.setLayout(tool_barLayout);
+        tool_barLayout.setHorizontalGroup(
+            tool_barLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 31, Short.MAX_VALUE)
+        );
+        tool_barLayout.setVerticalGroup(
+            tool_barLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 728, Short.MAX_VALUE)
+        );
+
+        layerdisplay.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        javax.swing.GroupLayout layerdisplayLayout = new javax.swing.GroupLayout(layerdisplay);
+        layerdisplay.setLayout(layerdisplayLayout);
+        layerdisplayLayout.setHorizontalGroup(
+            layerdisplayLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 75, Short.MAX_VALUE)
+        );
+        layerdisplayLayout.setVerticalGroup(
+            layerdisplayLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        canvas.setBackground(new java.awt.Color(255, 255, 255));
+
+        javax.swing.GroupLayout canvasLayout = new javax.swing.GroupLayout(canvas);
+        canvas.setLayout(canvasLayout);
+        canvasLayout.setHorizontalGroup(
+            canvasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 739, Short.MAX_VALUE)
+        );
+        canvasLayout.setVerticalGroup(
+            canvasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 728, Short.MAX_VALUE)
+        );
+
+        javax.swing.GroupLayout canvasContainerLayout = new javax.swing.GroupLayout(canvasContainer);
+        canvasContainer.setLayout(canvasContainerLayout);
+        canvasContainerLayout.setHorizontalGroup(
+            canvasContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(canvasContainerLayout.createSequentialGroup()
+                .addComponent(canvas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(0, 0, 0)
+                .addComponent(layerdisplay, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        canvasContainerLayout.setVerticalGroup(
+            canvasContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(canvas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(layerdisplay, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -59,14 +230,17 @@ public class MainWindow extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(830, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(tool_bar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(canvasContainer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(side_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 529, Short.MAX_VALUE))
+            .addComponent(tool_bar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(canvasContainer, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(side_panel, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 728, Short.MAX_VALUE)
         );
 
         pack();
@@ -98,9 +272,17 @@ public class MainWindow extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JInternalFrame asset_library;
+    private javax.swing.JPanel canvas;
+    private javax.swing.JPanel canvasContainer;
+    private javax.swing.JScrollPane controls_container;
+    private javax.swing.JPanel layerdisplay;
+    private javax.swing.JTabbedPane object_ibrary;
+    private javax.swing.JSeparator seperator;
+    private javax.swing.JInternalFrame shape_library;
+    private javax.swing.JPanel side_panel;
+    private javax.swing.JPanel tool_bar;
+    private javax.swing.JLabel tool_name_label;
+    private javax.swing.JPanel tool_options;
     // End of variables declaration//GEN-END:variables
 }
