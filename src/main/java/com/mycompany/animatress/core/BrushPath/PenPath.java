@@ -22,6 +22,14 @@ public class PenPath {
         this.points = points;
     }
 
+    public PenPoint getFirstPoint() {
+        return points.getFirst();
+    }
+
+    public PenPoint getLastPoint() {
+        return points.getLast();
+    }
+
     /**
      * Rotates a specific point to a given angle.
      *

@@ -8,6 +8,8 @@ package com.mycompany.animatress.core.BrushPath;
  *
  * @author amani
  */
-public class Interpulations {
+public interface Interpulations {
+
+    public PenPath apply(PenPath source);
 
 }

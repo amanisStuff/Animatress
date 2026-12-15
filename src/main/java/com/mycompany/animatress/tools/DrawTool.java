@@ -16,8 +16,8 @@ import javax.swing.JPanel;
  */
 public class DrawTool implements Tool {
 
-    int color = 0xff000000;
-    boolean isDrawing;
+    private static int color = 0xff000000;
+    private static boolean isDrawing;
 
     @Override
 
@@ -25,12 +25,4 @@ public class DrawTool implements Tool {
         return new JPanel();
     }
 
-    @Override
-    public Shape applyToShape(Shape shape) {
-        return shape;
-    }
-
-    public void pointsToBezier(Point[] points) {
-
-    }
 }

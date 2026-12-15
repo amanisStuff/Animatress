@@ -15,6 +15,4 @@ public interface Tool {
 
     public JPanel getToolOptions();
 
-    public Shape applyToShape(Shape shape);
-
 }
