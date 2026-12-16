@@ -2,17 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.animatress.tools;
+package com.mycompany.animatress.core.penpath.Effects;
 
-import com.mycompany.animatress.core.shape.Shape;
-import javax.swing.JPanel;
+import java.awt.Point;
 
 /**
  *
  * @author amani
  */
-public interface Tool {
+public class MoveEffect {
 
-    public JPanel getToolOptions();
-
+    private Point offset;
 }

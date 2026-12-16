@@ -4,7 +4,7 @@
  */
 package com.mycompany.animatress.core.shape;
 
-import com.mycompany.animatress.core.BrushPath.PenPath;
+import com.mycompany.animatress.core.penpath.PenPath;
 import java.util.ArrayList;
 import com.mycompany.animatress.core.asset.RasterObject;
 
@@ -34,9 +34,12 @@ public class Shape implements RasterObject {
         penPaths.remove(path);
     }
 
+    public void getOpenPoints() {
+    }
+
     private void ivalueateIfClosed() {
         if (penPaths.size() < 2) {
-            closed = penPaths.get(0).getFirstPoint() == penPaths.get(0).getFirstPoint();
+            closed = penPaths.get(0).getFirstPoint() == penPaths.get(0).getLastPoint();
         }
         for (int i = 1; i < penPaths.size(); i++) {
 
